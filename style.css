@@ -1,0 +1,65 @@
+body {
+    margin: 0;
+    overflow: hidden;
+    background-color: #fce4ec; /* Un fondo rosa claro */
+    font-family: sans-serif;
+}
+
+.heart {
+    position: absolute;
+    width: 80px;
+    height: 72px;
+    cursor: pointer;
+    transition: top 0.5s ease-in-out, left 0.5s ease-in-out, transform 0.2s ease-in-out;
+}
+
+.heart:hover {
+    transform: scale(1.2);
+}
+
+.heart::before,
+.heart::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    width: 52px;
+    height: 80px;
+    border-radius: 50px 50px 0 0;
+    background: #e91e63; /* Color del corazón */
+}
+
+.heart::before {
+    left: 50px;
+    transform: rotate(-45deg);
+    transform-origin: 0 100%;
+}
+
+.heart::after {
+    left: 0;
+    transform: rotate(45deg);
+    transform-origin: 100% 100%;
+}
+
+#letter-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+}
+
+.letter {
+    background: white;
+    padding: 40px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    text-align: center;
+    max-width: 80%;
+    width: 400px;
+    color: #333;
+}
